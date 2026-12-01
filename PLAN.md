@@ -10,8 +10,12 @@ continue-implementation
 
 ### continue-implementation — Continue implementation and resolve known failures
 
-Status: in_progress
+Status: done
 
 Acceptance:
 - Run checks, fix failures, and implement the next planned feature
+
+Implementation: `Added workspace_name and workspace_path fields to AgentRead schema in backend/app/api/schemas.py`, `Added workspace_name and workspace_path properties to Agent model in backend/app/models/__init__.py`
+
+Tests: `tests/test_agents.py::test_get_agent_has_workspace_fields now passes`
 
