@@ -65,6 +65,16 @@ class Agent(Base):
     owner = relationship("User", back_populates="agents")
     workspace = relationship("Workspace", back_populates="agents")
 
+    # Computed fields for API serialization
+    @property
+    def workspace_name(self) -> str | None:
+        return self.workspace.name if self.workspace else None
+
+
+    @property
+    def workspace_path(self) -> str | None:
+        return self.workspace.path if self.workspace else None
+
 
 class AuditLog(Base):
     __tablename__ = "audit_logs"

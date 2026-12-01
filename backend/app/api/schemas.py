@@ -73,6 +73,8 @@ class AgentUpdate(BaseModel):
 
 class AgentRead(AgentBase):
     id: int
+    workspace_name: str | None = None
+    workspace_path: str | None = None
     status: AgentStatus
     owner_id: int
     workspace_id: int
