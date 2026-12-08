@@ -9,7 +9,7 @@ from app.core.database import get_db
 from app.models import Agent, User, Workspace
 from app.models import UserRole as ModelUserRole
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 
 router = APIRouter(prefix="/agents", tags=["agents"])
 
@@ -57,7 +57,7 @@ def get_agent(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    agent = db.query(Agent).join(Workspace).filter(Agent.id == agent_id).first()
+    agent = db.query(Agent).options(joinedload(Agent.workspace)).join(Workspace).filter(Agent.id == agent_id).first()
     if not agent:
         raise HTTPException(status_code=404, detail="Agent not found")
     if current_user.role != ModelUserRole.ADMIN and agent.workspace.owner_id != current_user.id:
@@ -72,7 +72,7 @@ def update_agent(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_operator_or_admin),
 ):
-    agent = db.query(Agent).join(Workspace).filter(Agent.id == agent_id).first()
+    agent = db.query(Agent).options(joinedload(Agent.workspace)).join(Workspace).filter(Agent.id == agent_id).first()
     if not agent:
         raise HTTPException(status_code=404, detail="Agent not found")
     if current_user.role != ModelUserRole.ADMIN and agent.workspace.owner_id != current_user.id:
@@ -92,7 +92,7 @@ def delete_agent(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_operator_or_admin),
 ):
-    agent = db.query(Agent).join(Workspace).filter(Agent.id == agent_id).first()
+    agent = db.query(Agent).options(joinedload(Agent.workspace)).join(Workspace).filter(Agent.id == agent_id).first()
     if not agent:
         raise HTTPException(status_code=404, detail="Agent not found")
     if current_user.role != ModelUserRole.ADMIN and agent.workspace.owner_id != current_user.id:
