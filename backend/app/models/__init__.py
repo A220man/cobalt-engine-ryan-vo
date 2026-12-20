@@ -68,11 +68,13 @@ class Agent(Base):
     # Computed fields for API serialization
     @property
     def workspace_name(self) -> str | None:
+        """Return the workspace name if the agent has an associated workspace."""
         return self.workspace.name if self.workspace else None
 
 
     @property
     def workspace_path(self) -> str | None:
+        """Return the workspace path if the agent has an associated workspace."""
         return self.workspace.path if self.workspace else None
 
 
